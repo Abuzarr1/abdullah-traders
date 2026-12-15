@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Traders</title>
+<meta name="description" content="Abdullah Traders sources electrical, automation, hydraulic and fluid-control components for factories and contractors in Pakistan. Request a quote by part number.">
+<meta property="og:title" content="Abdullah Traders, industrial procurement in Lahore">
+<meta property="og:description" content="Send your part numbers. Receive a priced quotation with lead time.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Abdullah Traders <small>Industrial procurement, Lahore</small></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#process">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="#rfq">Request a quote <span class="count" id="navCount" hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Industrial parts, sourced to your <span>part number.</span></h1>
+      <p class="lead">Abdullah Traders sources electrical, automation, hydraulic and fluid-control components for factories and contractors across Pakistan. Send us the part numbers. We return a priced quotation with lead time.</p>
+      <ul class="facts">
+        <li>Quotes against exact part numbers</li>
+        <li>Datasheets and country of origin on request</li>
+        <li>Direct WhatsApp line to the buyer</li>
+      </ul>
+    </div>
+
+    <form class="rfq" id="rfq" name="rfq" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+      <div id="formBody">
+        <h2>Request a quote</h2>
+        <p class="sub">List the parts you need and tell us how to reach you. We reply with price, availability and lead time.</p>
+        <input type="hidden" name="form-name" value="rfq">
+        <input type="hidden" name="parts" id="parts">
+        <p class="sr"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div id="rows"></div>
+        <div class="err" id="errParts" role="alert"></div>
+        <button type="button" class="add" id="addRow">+ Add another part</button>
+
+        <div class="two">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="e.g. Ahmed Khan"><span class="err" id="errName"></span></div>
+          <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" placeholder="e.g. Textile mill, Faisalabad"></div>
+        </div>
+        <div class="two" style="margin-top:0">
+          <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0300 1234567"><span class="err" id="errPhone"></span></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com"><span class="err" id="errEmail"></span></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="Required delivery date, alternatives accepted, datasheet attached on request"></textarea></div>
+
+        <div class="actions">
+          <button type="submit" class="btn" id="send">Send request</button>
+          <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button type="button" class="btn ghost" id="copy">Copy</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <p class="note">No payment is requested at this stage. Provide a phone number or an email so we can reply.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="brands">
+  <div class="wrap">
+    <span>Brands we source:</span>
+    <b>Eaton</b><b>Siemens</b><b>Danfoss</b><b>GF+</b><b>Force</b><b>Elora</b><b>Rhodius</b>
+    <span>and other industrial manufacturers on request</span>
+  </div>
+</div>
+
+<section class="section" id="supply">
+  <div class="wrap">
+    <h2>What we supply</h2>
+    <p class="lead" style="margin-top:12px">Maintenance, repair and project orders. If a part is not listed, send the part number anyway.</p>
+    <div class="cats">
+      <a class="cat" href="#products" data-cat="power">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h6l3-9 6 18 3-9h6"/></svg>
+        <h3>Power and motor control</h3>
+        <p>Contactors, breakers, overload relays, starters.</p>
+        <div class="brs">Eaton, Siemens</div><span class="go">Browse products</span>
+      </a>
+      <a class="cat" href="#products" data-cat="drives">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="18"/><path d="M10 13h4M10 19h12"/></svg>
+        <h3>Drives and automation</h3>
+        <p>Frequency drives, PLC modules, soft starters, power supplies.</p>
+        <div class="brs">Siemens, Danfoss</div><span class="go">Browse products</span>
+      </a>
+      <a class="cat" href="#products" data-cat="hydraulics">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><path d="M16 7v18M7 16h18"/></svg>
+        <h3>Hydraulics and pumps</h3>
+        <p>Pumps, motors, valves, hoses and fittings.</p>
+        <div class="brs">Danfoss, Eaton</div><span class="go">Browse products</span>
+      </a>
+      <a class="cat" href="#products" data-cat="piping">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h10v8H3zM19 12h10v8H19zM13 16h6"/></svg>
+        <h3>Piping and valves</h3>
+        <p>Industrial piping systems, ball valves and fittings.</p>
+        <div class="brs">GF+</div><span class="go">Browse products</span>
+      </a>
+      <a class="cat" href="#products" data-cat="filtration">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20L18 17v8l-4 2V17z"/></svg>
+        <h3>Filtration</h3>
+        <p>Hydraulic and oil filter elements and housings.</p>
+        <div class="brs">Eaton and others</div><span class="go">Browse products</span>
+      </a>
+      <a class="cat" href="#products" data-cat="sensors">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 16l6-5"/></svg>
+        <h3>Sensors and instrumentation</h3>
+        <p>Pressure, temperature, proximity and flow sensors.</p>
+        <div class="brs">Siemens, Danfoss, GF+</div><span class="go">Browse products</span>
+      </a>
+      <a class="cat" href="#products" data-cat="tools">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26l12-12M20 6l6 6-4 4-6-6z"/></svg>
+        <h3>Tools and abrasives</h3>
+        <p>Hand tools, socket sets, cutting and grinding discs.</p>
+        <div class="brs">Force, Elora, Rhodius</div><span class="go">Browse products</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="products">
+  <div class="wrap">
+    <h2>Product catalog</h2>
+    <p class="lead" style="margin-top:12px">Product families we can quote. Add items to your request, then enter the exact part number.</p>
+    <div class="filters">
+      <div class="search"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search, for example contactor or VLT"></div>
+      <div><label class="sr" for="brandSel">Brand</label><select id="brandSel"><option value="">All brands</option></select></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    <p class="found" id="found" aria-live="polite"></p>
+    <div class="prods" id="prods"></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <h2>From part number to delivery</h2>
+    <ol class="steps">
+      <li><h3>Send the list</h3><p>Part numbers, quantities and any notes, through the form or on WhatsApp.</p></li>
+      <li><h3>Receive a quotation</h3><p>Price, lead time and origin for each line, in writing.</p></li>
+      <li><h3>Confirm the order</h3><p>You approve the quote and we place the order with the supplier.</p></li>
+      <li><h3>Delivery</h3><p>Parts reach your site with the supplier documents.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <h2>Why buyers use us</h2>
+    <div class="why">
+      <div><h3>Exact-match quoting</h3><p>We quote what you specify. Alternatives are offered only when you ask for them.</p></div>
+      <div><h3>Documented parts</h3><p>Datasheets, certificates and origin details are available for each order.</p></div>
+      <div><h3>One point of contact</h3><p>You deal with the people who source your order, not a call center.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>A family business in industrial supply</h2>
+      <p class="lead" style="margin-top:14px">Abdullah Traders is a family-run procurement company based in Lahore. We source components from international and local suppliers for manufacturers, maintenance teams and contractors, and we keep each order simple to place and easy to track.</p>
+      <p class="lead" style="margin-top:14px">We work as an independent sourcing partner. Brand names belong to their respective owners.</p>
+    </div>
+    <div id="contact">
+      <h2>Contact</h2>
+      <ul class="details">
+        <li><span class="k">WhatsApp</span><span class="v"><a data-wa href="#" target="_blank" rel="noopener" data-cfg="whatsappDisplay">+92 300 4766329</a></span></li>
+        <li><span class="k">Email</span><span class="v"><a data-mail href="#" data-cfg="email">sales@abdullah-traders.com.pk</a></span></li>
+        <li id="phoneRow" hidden><span class="k">Phone</span><span class="v" data-cfg="phone"></span></li>
+        <li><span class="k">Location</span><span class="v" data-cfg="location">Lahore, Pakistan</span></li>
+        <li><span class="k">Hours</span><span class="v" data-cfg="hours">Monday to Saturday, 9:00 to 18:00 PKT</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>&copy; <span id="year">2026</span> Abdullah Traders, Lahore, Pakistan</span><span>Industrial procurement and sourcing</span></div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

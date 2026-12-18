@@ -9,6 +9,6 @@ window.SITE = {
   location: "Lahore, Pakistan",
   // Leave both empty on Netlify. On GitHub Pages or Cloudflare Pages, use Web3Forms:
   formEndpoint: "https://api.web3forms.com/submit", // "https://api.web3forms.com/submit"
-  accessKey: "232f8d90-ebbf-4892-9796-0ba0b6712ac3", // key that Web3Forms emails you
+  accessKey: "d251795f-3750-4fe0-a7ab-2e182e46ff4d", // key that Web3Forms emails you
   brands: ["Eaton", "Siemens", "Danfoss", "GF+", "Force", "Elora", "Rhodius"]
 };

@@ -267,3 +267,112 @@ document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeM
 /* ---------- start ---------- */
 fillContact(); buildChips(); renderProducts(); render(); changed();
 })();
+
+/* ---------- animated tool-carrying robot ---------- */
+(function(){
+"use strict";
+var stage = document.getElementById("botStage");
+var actor = document.getElementById("botActor");
+var closeBtn = document.getElementById("botClose");
+if(!stage || !actor || !closeBtn){ return; }
+
+var BOT_KEY = "abdullah_traders_bot_hidden_v1";
+var dismissed = false;
+try{ dismissed = localStorage.getItem(BOT_KEY) === "1"; }catch(e){}
+if(dismissed){ return; }
+
+var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+if(mq && mq.matches){ return; }
+
+var fab = document.getElementById("fab");
+var x = -60, speed = 52, rafId = 0, lastTs = 0;
+var paused = false, busy = false, dropTimer = 0, pickTimer = 0;
+var bounds = { maxX: 600, fade: false };
+
+function updateBounds(){
+  var sr = stage.getBoundingClientRect();
+  var fr = fab ? fab.getBoundingClientRect() : null;
+  var overlap = fr && fr.width > 0 && fr.top < sr.bottom && fr.bottom > sr.top;
+  bounds = { maxX: overlap ? Math.max(80, fr.left - 66) : sr.width + 12, fade: !!overlap };
+}
+
+function tick(ts){
+  rafId = 0;
+  if(dismissed || document.hidden || (mq && mq.matches)){ return; }
+  if(!lastTs){ lastTs = ts; }
+  var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+  lastTs = ts;
+
+  if(!paused){
+    x += speed * dt;
+    if(x > bounds.maxX){ x = -60; }
+  }
+  actor.style.transform = "translate3d(" + x.toFixed(2) + "px, 0, 0)";
+  if(bounds.fade && x > bounds.maxX - 24){
+    actor.style.opacity = Math.max(0, (bounds.maxX - x) / 24).toFixed(2);
+  } else {
+    actor.style.opacity = "1";
+  }
+  rafId = window.requestAnimationFrame(tick);
+}
+
+function startLoop(){
+  if(!rafId && !dismissed && !document.hidden && !(mq && mq.matches)){
+    lastTs = 0;
+    rafId = window.requestAnimationFrame(tick);
+  }
+}
+
+actor.addEventListener("click", function(){
+  if(busy || dismissed){ return; }
+  busy = true; paused = true;
+  actor.classList.remove("is-walking", "is-picking");
+  void actor.offsetWidth;
+  actor.classList.add("is-dropping");
+  dropTimer = window.setTimeout(function(){
+    actor.classList.remove("is-dropping");
+    actor.classList.add("is-picking");
+    pickTimer = window.setTimeout(function(){
+      actor.classList.remove("is-picking");
+      actor.classList.add("is-walking");
+      paused = false; busy = false; lastTs = 0;
+    }, 850);
+  }, 900);
+});
+
+closeBtn.addEventListener("click", function(){
+  dismissed = true;
+  stage.hidden = true;
+  if(rafId){ window.cancelAnimationFrame(rafId); rafId = 0; }
+  window.clearTimeout(dropTimer);
+  window.clearTimeout(pickTimer);
+  try{ localStorage.setItem(BOT_KEY, "1"); }catch(e){}
+});
+
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){
+    stage.classList.add("is-tab-hidden");
+    if(rafId){ window.cancelAnimationFrame(rafId); rafId = 0; }
+  } else {
+    stage.classList.remove("is-tab-hidden");
+    startLoop();
+  }
+});
+
+if(mq && mq.addEventListener){
+  mq.addEventListener("change", function(e){
+    if(e.matches){
+      if(rafId){ window.cancelAnimationFrame(rafId); rafId = 0; }
+      stage.hidden = true;
+    } else if(!dismissed){
+      stage.hidden = false;
+      startLoop();
+    }
+  });
+}
+
+window.addEventListener("resize", updateBounds);
+stage.hidden = false;
+updateBounds();
+startLoop();
+})();

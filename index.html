@@ -198,6 +198,44 @@
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<div class="bot-stage" id="botStage" hidden>
+  <button type="button" class="bot-close" id="botClose" aria-label="Hide animated robot">&times;</button>
+  <button type="button" class="bot-actor is-walking" id="botActor" aria-label="Play tool drop animation">
+    <svg class="bot-svg" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+      <g class="bot-leg-l">
+        <rect x="24" y="47" width="6" height="10" rx="2" fill="var(--slate, #4A4F5A)" stroke="var(--ink, #23262D)" stroke-width="2"/>
+        <rect x="22" y="55" width="9" height="5" rx="2" fill="var(--ink, #23262D)"/>
+      </g>
+      <g class="bot-leg-r">
+        <rect x="34" y="47" width="6" height="10" rx="2" fill="var(--slate, #4A4F5A)" stroke="var(--ink, #23262D)" stroke-width="2"/>
+        <rect x="33" y="55" width="9" height="5" rx="2" fill="var(--ink, #23262D)"/>
+      </g>
+      <g class="bot-body">
+        <line x1="32" y1="10" x2="32" y2="5" stroke="var(--ink, #23262D)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="4" r="2.8" fill="var(--amber, #EE6C14)" stroke="var(--ink, #23262D)" stroke-width="1.5"/>
+        <rect x="18" y="10" width="28" height="17" rx="5" fill="#FFFFFF" stroke="var(--ink, #23262D)" stroke-width="2"/>
+        <rect x="21" y="13" width="22" height="11" rx="3" fill="var(--slate, #4A4F5A)"/>
+        <circle class="bot-eye" cx="27" cy="18.5" r="2" fill="#FFFFFF"/>
+        <circle class="bot-eye" cx="37" cy="18.5" r="2" fill="#FFFFFF"/>
+        <rect x="20" y="28" width="24" height="20" rx="4" fill="#F0F1F3" stroke="var(--ink, #23262D)" stroke-width="2"/>
+        <rect x="25" y="33" width="14" height="9" rx="2" fill="var(--amber, #EE6C14)" stroke="var(--ink, #23262D)" stroke-width="1.5"/>
+        <rect x="13" y="32" width="7" height="5" rx="2" fill="var(--slate, #4A4F5A)" stroke="var(--ink, #23262D)" stroke-width="2"/>
+        <rect x="44" y="32" width="7" height="5" rx="2" fill="var(--slate, #4A4F5A)" stroke="var(--ink, #23262D)" stroke-width="2"/>
+      </g>
+      <g class="bot-tools">
+        <g class="bot-tool-wrench">
+          <path d="M14 39 L10 26" stroke="var(--ink, #23262D)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M7.5 23.5 A3.5 3.5 0 1 1 12.5 23.5 L11 26.5 L9 26.5 Z" fill="var(--slate, #4A4F5A)" stroke="var(--ink, #23262D)" stroke-width="1.5"/>
+        </g>
+        <g class="bot-tool-driver">
+          <line x1="50" y1="33" x2="50" y2="23" stroke="var(--ink, #23262D)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="47.5" y="33" width="5" height="8" rx="2" fill="var(--amber, #EE6C14)" stroke="var(--ink, #23262D)" stroke-width="1.5"/>
+        </g>
+      </g>
+    </svg>
+  </button>
+</div>
+
 <script src="js/config.js"></script>
 <script src="js/products.js"></script>
 <script src="js/main.js"></script>

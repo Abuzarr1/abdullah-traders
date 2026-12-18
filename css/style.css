@@ -146,3 +146,32 @@ footer .wrap{padding-block:26px 84px;display:flex;flex-wrap:wrap;gap:8px 28px;ju
 .notfound{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px 16px}
 .notfound p{margin:12px 0 22px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* animated tool-carrying robot */
+.bot-stage{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom,0px));height:64px;z-index:12;pointer-events:none;overflow:hidden}
+.bot-close{position:absolute;left:max(8px,env(safe-area-inset-left,0px));bottom:4px;z-index:2;pointer-events:auto;width:24px;height:24px;padding:0;border:1px solid var(--line,#D9DCE1);border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink,#23262D);font:600 15px/1 var(--body);cursor:pointer;display:grid;place-items:center;opacity:.75}
+.bot-close:hover{opacity:1}
+.bot-actor{position:absolute;left:0;bottom:0;z-index:1;pointer-events:auto;border:0;background:transparent;padding:0;margin:0;width:56px;height:56px;cursor:pointer;will-change:transform,opacity}
+.bot-svg{display:block;overflow:visible}
+.bot-body{transform-origin:32px 46px}
+.bot-leg-l{transform-origin:27px 47px}
+.bot-leg-r{transform-origin:37px 47px}
+.bot-tools{transform-origin:32px 38px}
+.bot-actor.is-walking .bot-body{animation:bot-bob .48s ease-in-out infinite}
+.bot-actor.is-walking .bot-leg-l{animation:bot-step-l .48s ease-in-out infinite}
+.bot-actor.is-walking .bot-leg-r{animation:bot-step-r .48s ease-in-out infinite}
+.bot-actor.is-walking .bot-tools{animation:bot-bob .48s ease-in-out infinite}
+.bot-actor.is-dropping .bot-body{animation:bot-startle .42s ease-out}
+.bot-actor.is-dropping .bot-tools{animation:bot-drop .9s cubic-bezier(.22,.78,.36,1) forwards}
+.bot-actor.is-picking .bot-body{animation:bot-bend .85s ease-in-out forwards}
+.bot-actor.is-picking .bot-tools{animation:bot-pick .85s ease-in-out forwards}
+.bot-stage.is-tab-hidden .bot-body,.bot-stage.is-tab-hidden .bot-leg-l,.bot-stage.is-tab-hidden .bot-leg-r,.bot-stage.is-tab-hidden .bot-tools{animation-play-state:paused}
+@keyframes bot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes bot-step-l{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-2.5px) rotate(10deg)}}
+@keyframes bot-step-r{0%,100%{transform:translateY(-2.5px) rotate(10deg)}50%{transform:translateY(0) rotate(-6deg)}}
+@keyframes bot-startle{0%{transform:translateY(0)}40%{transform:translateY(-3.5px)}100%{transform:translateY(0)}}
+@keyframes bot-drop{0%{transform:translate(0,0) rotate(0deg)}42%{transform:translate(3px,19px) rotate(10deg)}62%{transform:translate(4px,13px) rotate(6deg)}80%,100%{transform:translate(5px,19px) rotate(9deg)}}
+@keyframes bot-bend{0%{transform:translateY(0) rotate(0deg)}40%,60%{transform:translateY(9px) rotate(8deg)}100%{transform:translateY(0) rotate(0deg)}}
+@keyframes bot-pick{0%,45%{transform:translate(5px,19px) rotate(9deg)}100%{transform:translate(0,0) rotate(0deg)}}
+@media (max-width:720px){.bot-stage{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.bot-stage{display:none!important}.bot-body,.bot-leg-l,.bot-leg-r,.bot-tools{animation:none!important}}
